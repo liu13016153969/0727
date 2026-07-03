@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日快乐</title>
+    <style>
+        :root {
+            --bg-top: #fff4df;
+            --bg-bottom: #ffd5db;
+            --card: rgba(255, 255, 255, 0.62);
+            --card-border: rgba(255, 255, 255, 0.7);
+            --text-main: #6b2d3c;
+            --text-soft: #8a5261;
+            --accent: #ff6f91;
+            --accent-deep: #ff4775;
+            --gold: #ffcf70;
+            --shadow: 0 20px 60px rgba(139, 69, 92, 0.18);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Trebuchet MS", "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+            color: var(--text-main);
+            background:
+                radial-gradient(circle at top left, rgba(255, 255, 255, 0.9), transparent 30%),
+                radial-gradient(circle at 85% 15%, rgba(255, 243, 200, 0.9), transparent 18%),
+                linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(10px);
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        body::before {
+            width: 340px;
+            height: 340px;
+            background: rgba(255, 255, 255, 0.55);
+            top: -100px;
+            left: -80px;
+        }
+
+        body::after {
+            width: 260px;
+            height: 260px;
+            background: rgba(255, 182, 193, 0.28);
+            right: -60px;
+            bottom: -40px;
+        }
+
+        .sparkle-layer,
+        .float-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            box-shadow: 0 0 14px rgba(255, 255, 255, 0.8);
+            animation: twinkle 4.5s ease-in-out infinite;
+        }
+
+        .shell {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .panel {
+            width: min(92vw, 760px);
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 32px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .panel::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.32), transparent 45%);
+            pointer-events: none;
+        }
+
+        .page {
+            min-height: 540px;
+            padding: 56px 36px;
+        }
+
+        #page1 {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 22px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.72);
+            color: var(--text-soft);
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        .badge::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, #ffd875, #ffb347);
+            box-shadow: 0 0 10px rgba(255, 195, 83, 0.8);
+        }
+
+        h1 {
+            font-size: clamp(2.7rem, 6vw, 4.8rem);
+            line-height: 1;
+            letter-spacing: 2px;
+            color: #9e405c;
+            text-shadow: 0 10px 30px rgba(255, 122, 156, 0.18);
+        }
+
+        .subtitle {
+            max-width: 520px;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            line-height: 1.9;
+            color: var(--text-soft);
+        }
+
+        .cake {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin: 6px 0 2px;
+        }
+
+        .plate {
+            position: absolute;
+            width: 130px;
+            height: 16px;
+            left: 5px;
+            bottom: 18px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 10px 20px rgba(161, 92, 112, 0.16);
+        }
+
+        .cake-base,
+        .cake-top {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 18px;
+        }
+
+        .cake-base {
+            width: 110px;
+            height: 54px;
+            bottom: 28px;
+            background: linear-gradient(180deg, #ff9bb4, #ff6f91);
+            box-shadow: inset 0 -8px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .cake-top {
+            width: 88px;
+            height: 36px;
+            bottom: 72px;
+            background: linear-gradient(180deg, #ffd1dc, #ffb8c9);
+        }
+
+        .icing {
+            position: absolute;
+            width: 94px;
+            height: 16px;
+            left: 50%;
+            bottom: 92px;
+            transform: translateX(-50%);
+            border-radius: 999px;
+            background: #fff3f4;
+        }
+
+        .candle {
+            position: absolute;
+            width: 10px;
+            height: 34px;
+            left: 50%;
+            top: 18px;
+            transform: translateX(-50%);
+            background: repeating-linear-gradient(
+                180deg,
+                #fff 0 6px,
+                #ff8cad 6px 12px
+            );
+            border-radius: 999px;
+        }
+
+        .flame {
+            position: absolute;
+            width: 18px;
+            height: 26px;
+            left: 50%;
+            top: -6px;
+            transform: translateX(-50%);
+            background: radial-gradient(circle at 50% 35%, #fff8cc, #ffbf5f 65%, #ff8a00 100%);
+            border-radius: 50% 50% 45% 45%;
+            animation: flicker 1.4s ease-in-out infinite;
+            box-shadow: 0 0 18px rgba(255, 190, 82, 0.7);
+        }
+
+        .cta {
+            margin-top: 8px;
+            padding: 15px 34px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 14px 28px rgba(255, 90, 133, 0.26);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+        }
+
+        .cta:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 18px 32px rgba(255, 90, 133, 0.32);
+            filter: saturate(1.05);
+        }
+
+        .cta:active {
+            transform: scale(0.98);
+        }
+
+        .hint {
+            font-size: 14px;
+            color: rgba(107, 45, 60, 0.72);
+        }
+
+        #page2 {
+            display: none;
+            padding: 0;
+        }
+
+        .letter {
+            min-height: 540px;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+        }
+
+        .letter-main,
+        .letter-side {
+            padding: 52px 40px;
+        }
+
+        .letter-main {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.16));
+        }
+
+        .letter-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 18px;
+            color: #9e405c;
+        }
+
+        .letter-text {
+            font-size: 18px;
+            line-height: 2;
+            color: var(--text-main);
+        }
+
+        .letter-side {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 24px;
+            background: linear-gradient(180deg, rgba(255, 235, 240, 0.74), rgba(255, 247, 220, 0.74));
+            border-left: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .wish-card {
+            padding: 22px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.72);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .wish-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #a34762;
+        }
+
+        .wish-card p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-soft);
+        }
+
+        .essay-card {
+            margin-top: 28px;
+            padding: 24px;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.78);
+            box-shadow: 0 14px 28px rgba(160, 91, 113, 0.08);
+        }
+
+        .essay-card h3 {
+            font-size: 22px;
+            margin-bottom: 14px;
+            color: #a34762;
+        }
+
+        .essay-box {
+            width: 100%;
+            min-height: 240px;
+            resize: vertical;
+            border: 1px solid rgba(255, 170, 190, 0.45);
+            border-radius: 20px;
+            padding: 18px 18px 20px;
+            background: rgba(255, 252, 253, 0.92);
+            color: var(--text-main);
+            font: inherit;
+            font-size: 16px;
+            line-height: 1.95;
+            outline: none;
+            box-shadow: inset 0 2px 10px rgba(255, 192, 203, 0.12);
+        }
+
+        .essay-box:focus {
+            border-color: rgba(255, 111, 145, 0.7);
+            box-shadow: 0 0 0 4px rgba(255, 111, 145, 0.12);
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.78);
+            font-size: 14px;
+            color: #9b5468;
+            box-shadow: 0 6px 12px rgba(160, 91, 113, 0.08);
+        }
+
+        .secondary-btn {
+            align-self: flex-start;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #a34762;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 22px rgba(160, 91, 113, 0.12);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .secondary-btn:hover {
+            transform: translateY(-1px);
+            background: #fff;
+        }
+
+        .float-item {
+            position: absolute;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            animation: rise 1.9s forwards ease-out;
+        }
+
+        .moon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #ffe9a9, #ffc95e 70%, #ffb347 100%);
+            box-shadow: 0 0 18px rgba(255, 207, 112, 0.7);
+            opacity: 0.98;
+        }
+
+        .moon::after {
+            content: "";
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            top: 2px;
+            left: 9px;
+            border-radius: 50%;
+            background: linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+        }
+
+        .float-text {
+            font-size: 26px;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+            white-space: nowrap;
+        }
+
+        @keyframes rise {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -40%) scale(0.75);
+            }
+            20% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -180%) scale(1.08);
+            }
+        }
+
+        @keyframes flicker {
+            0%, 100% {
+                transform: translateX(-50%) scale(1);
+            }
+            50% {
+                transform: translateX(-50%) scale(1.08, 0.94);
+            }
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+            50% {
+                opacity: 0.95;
+                transform: scale(1.2);
+            }
+        }
+
+        @media (max-width: 720px) {
+            .page {
+                min-height: auto;
+                padding: 40px 24px;
+            }
+
+            .letter {
+                grid-template-columns: 1fr;
+            }
+
+            .letter-main,
+            .letter-side {
+                padding: 34px 24px;
+            }
+
+            .letter-side {
+                border-left: none;
+                border-top: 1px solid rgba(255, 255, 255, 0.5);
+            }
+
+            .float-text {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div>
+    <div class="float-layer" id="floatLayer" aria-hidden="true"></div>
+
+    <main class="shell">
+        <section class="panel">
+            <div class="page" id="page1">
+                <span class="badge">Birthday Surprise</span>
+                <div class="cake" aria-hidden="true">
+                    <div class="flame"></div>
+                    <div class="candle"></div>
+                    <div class="icing"></div>
+                    <div class="cake-top"></div>
+                    <div class="cake-base"></div>
+                    <div class="plate"></div>
+                </div>
+                <h1>Happy Birthday</h1>
+                <p class="subtitle">
+                    点一下这张小小生日卡，让今天的温柔、好运和快乐一起掉进你怀里。
+                </p>
+                <button id="btn" class="cta">打开生日祝福</button>
+                <p class="hint">点击按钮会掉落一句随机祝福</p>
+            </div>
+
+            <div id="page2">
+                <div class="letter">
+                    <div class="letter-main">
+                        <p class="badge">For You</p>
+                        <h2 class="letter-title">生日快乐呀</h2>
+                        <p class="letter-text">
+                            愿你新的一岁，眼里一直有光，心里一直有爱。<br>
+                            愿所有期待都能慢慢实现，所有努力都被温柔回应。<br>
+                            愿你开心的时候尽情笑，疲惫的时候也总有人懂。<br>
+                            今天要被蛋糕、鲜花、祝福和偏爱包围。
+                        </p>
+                        <div class="essay-card">
+                            <h3>写给你的小作文</h3>
+                            <textarea class="essay-box" placeholder="这里可以写更长一点的祝福，比如想说的话、回忆、愿望，或者一整段专属小作文。">遇见你是一件很幸运的事，所以生日这天，想把最真诚的祝福都留给你。
+
+愿你以后每一天都有小惊喜，也有被人认真放在心上的踏实感。
+愿你在热爱的事情里闪闪发光，在平凡日子里也能收获很多温柔。
+
+今天一定要快乐，而且要比昨天更快乐一点。</textarea>
+                        </div>
+                    </div>
+
+                    <aside class="letter-side">
+                        <div class="wish-card">
+                            <h3>今日限定祝愿</h3>
+                            <p>把平安、顺遂、闪闪发光和很多很多好心情，都打包送给你。</p>
+                        </div>
+
+                        <div class="tag-list">
+                            <span class="tag">岁岁平安</span>
+                            <span class="tag">万事顺意</span>
+                            <span class="tag">天天开心</span>
+                            <span class="tag">心想事成</span>
+                            <span class="tag">好运常在</span>
+                        </div>
+
+                        <button id="back" class="secondary-btn">返回封面</button>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const page1 = document.getElementById("page1");
+        const page2 = document.getElementById("page2");
+        const jumpBtn = document.getElementById("btn");
+        const backBtn = document.getElementById("back");
+        const floatLayer = document.getElementById("floatLayer");
+        const sparkleLayer = document.getElementById("sparkleLayer");
+
+        const words = ["生日快乐", "岁岁平安", "万事顺意", "天天开心", "暴富变美", "好运加倍"];
+        const colorList = ["#ff5c8a", "#ff7b9c", "#f46d75", "#ff9e6d", "#d85d91"];
+
+        function createSparkles() {
+            const sparkleCount = 14;
+
+            for (let i = 0; i < sparkleCount; i += 1) {
+                const sparkle = document.createElement("span");
+                sparkle.className = "sparkle";
+                sparkle.style.left = `${Math.random() * 100}%`;
+                sparkle.style.top = `${Math.random() * 100}%`;
+                sparkle.style.animationDelay = `${Math.random() * 4}s`;
+                sparkle.style.transform = `scale(${0.6 + Math.random() * 0.8})`;
+                sparkleLayer.appendChild(sparkle);
+            }
+        }
+
+        function createFloatText(x, y) {
+            const text = document.createElement("div");
+            text.className = "float-item float-text";
+            text.textContent = words[Math.floor(Math.random() * words.length)];
+            text.style.color = colorList[Math.floor(Math.random() * colorList.length)];
+            text.style.left = `${x}px`;
+            text.style.top = `${y}px`;
+            floatLayer.appendChild(text);
+            setTimeout(() => text.remove(), 1900);
+        }
+
+        function createMoon(x, y) {
+            const moon = document.createElement("div");
+            moon.className = "float-item moon";
+            moon.style.left = `${x + 36}px`;
+            moon.style.top = `${y + 18}px`;
+            floatLayer.appendChild(moon);
+            setTimeout(() => moon.remove(), 1900);
+        }
+
+        jumpBtn.addEventListener("click", (event) => {
+            createFloatText(event.clientX, event.clientY);
+            createMoon(event.clientX, event.clientY);
+            page1.style.display = "none";
+            page2.style.display = "block";
+        });
+
+        backBtn.addEventListener("click", () => {
+            page2.style.display = "none";
+            page1.style.display = "flex";
+        });
+
+        createSparkles();
+    </script>
+</body>
+</html>
