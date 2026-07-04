@@ -6,16 +6,16 @@
     <title>生日快乐</title>
     <style>
         :root {
-            --bg-top: #fff4df;
-            --bg-bottom: #ffd5db;
+            --bg-top: #eef3ff;
+            --bg-bottom: #dbe3ff;
             --card: rgba(255, 255, 255, 0.62);
             --card-border: rgba(255, 255, 255, 0.7);
-            --text-main: #6b2d3c;
-            --text-soft: #8a5261;
-            --accent: #ff6f91;
-            --accent-deep: #ff4775;
+            --text-main: #3f466d;
+            --text-soft: #66729d;
+            --accent: #6d83f2;
+            --accent-deep: #4f63cb;
             --gold: #ffcf70;
-            --shadow: 0 20px 60px rgba(139, 69, 92, 0.18);
+            --shadow: 0 20px 60px rgba(79, 99, 203, 0.16);
         }
 
         * {
@@ -57,16 +57,18 @@
         body::after {
             width: 260px;
             height: 260px;
-            background: rgba(255, 182, 193, 0.28);
+            background: rgba(135, 156, 255, 0.2);
             right: -60px;
             bottom: -40px;
         }
 
         .sparkle-layer,
-        .float-layer {
+        .float-layer,
+        .moonfall-layer {
             position: fixed;
             inset: 0;
             pointer-events: none;
+            z-index: 5;
         }
 
         .sparkle {
@@ -86,6 +88,38 @@
             padding: 24px;
             position: relative;
             z-index: 1;
+        }
+
+        .music-toggle {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 6;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.72);
+            color: var(--text-main);
+            font-size: 14px;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 10px 24px rgba(79, 99, 203, 0.14);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .music-toggle:hover {
+            transform: translateY(-1px);
+            background: rgba(255, 255, 255, 0.88);
+        }
+
+        .music-toggle::before {
+            content: "♪";
+            font-size: 16px;
+            color: var(--accent-deep);
         }
 
         .panel {
@@ -111,6 +145,14 @@
         .page {
             min-height: 540px;
             padding: 56px 36px;
+        }
+
+        .page.is-fading-out {
+            animation: pageFadeOut 0.32s ease forwards;
+        }
+
+        .page.is-fading-in {
+            animation: pageFadeIn 0.42s ease forwards;
         }
 
         #page1 {
@@ -149,8 +191,8 @@
             font-size: clamp(2.7rem, 6vw, 4.8rem);
             line-height: 1;
             letter-spacing: 2px;
-            color: #9e405c;
-            text-shadow: 0 10px 30px rgba(255, 122, 156, 0.18);
+            color: #4b5db8;
+            text-shadow: 0 10px 30px rgba(109, 131, 242, 0.18);
         }
 
         .subtitle {
@@ -175,7 +217,7 @@
             bottom: 18px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.92);
-            box-shadow: 0 10px 20px rgba(161, 92, 112, 0.16);
+            box-shadow: 0 10px 20px rgba(94, 110, 191, 0.16);
         }
 
         .cake-base,
@@ -190,15 +232,27 @@
             width: 110px;
             height: 54px;
             bottom: 28px;
-            background: linear-gradient(180deg, #ff9bb4, #ff6f91);
-            box-shadow: inset 0 -8px 0 rgba(255, 255, 255, 0.2);
+            background: linear-gradient(180deg, #8fa6ff, #5f6fd8);
+            box-shadow: inset 0 -8px 0 rgba(255, 255, 255, 0.18);
         }
 
         .cake-top {
             width: 88px;
             height: 36px;
             bottom: 72px;
-            background: linear-gradient(180deg, #ffd1dc, #ffb8c9);
+            background: linear-gradient(180deg, #c9d3ff, #9aaeff);
+        }
+
+        .cake-top::before {
+            content: "";
+            position: absolute;
+            left: 12px;
+            right: 12px;
+            top: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #6c7fe6, #5267d6);
+            filter: blur(0.2px);
         }
 
         .icing {
@@ -209,7 +263,69 @@
             bottom: 92px;
             transform: translateX(-50%);
             border-radius: 999px;
-            background: #fff3f4;
+            background: #f5f2ff;
+        }
+
+        .icing::before,
+        .icing::after {
+            content: "";
+            position: absolute;
+            bottom: -12px;
+            width: 12px;
+            height: 18px;
+            border-radius: 0 0 12px 12px;
+            background: #f5f2ff;
+        }
+
+        .icing::before {
+            left: 18px;
+        }
+
+        .icing::after {
+            right: 18px;
+        }
+
+        .blueberry {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #bfd0ff, #5d73df 62%, #3a4ead 100%);
+            box-shadow: inset -2px -2px 0 rgba(38, 48, 112, 0.22);
+        }
+
+        .blueberry::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+        }
+
+        .mint {
+            position: absolute;
+            width: 20px;
+            height: 10px;
+            background: linear-gradient(180deg, #8be0b4, #4dbb83);
+            border-radius: 999px 999px 999px 0;
+            transform-origin: center;
+            box-shadow: inset -1px -1px 0 rgba(30, 107, 73, 0.18);
+        }
+
+        .mint.left {
+            left: 48px;
+            bottom: 108px;
+            transform: rotate(-28deg);
+        }
+
+        .mint.right {
+            left: 72px;
+            bottom: 109px;
+            transform: rotate(24deg);
+            border-radius: 999px 999px 0 999px;
         }
 
         .candle {
@@ -222,7 +338,7 @@
             background: repeating-linear-gradient(
                 180deg,
                 #fff 0 6px,
-                #ff8cad 6px 12px
+                #8ca1ff 6px 12px
             );
             border-radius: 999px;
         }
@@ -251,13 +367,13 @@
             font-weight: 700;
             letter-spacing: 1px;
             cursor: pointer;
-            box-shadow: 0 14px 28px rgba(255, 90, 133, 0.26);
+            box-shadow: 0 14px 28px rgba(79, 99, 203, 0.26);
             transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
         }
 
         .cta:hover {
             transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 18px 32px rgba(255, 90, 133, 0.32);
+            box-shadow: 0 18px 32px rgba(79, 99, 203, 0.32);
             filter: saturate(1.05);
         }
 
@@ -267,7 +383,11 @@
 
         .hint {
             font-size: 14px;
-            color: rgba(107, 45, 60, 0.72);
+            color: rgba(63, 70, 109, 0.72);
+        }
+
+        .hint.is-muted {
+            color: rgba(63, 70, 109, 0.52);
         }
 
         #page2 {
@@ -293,7 +413,7 @@
         .letter-title {
             font-size: clamp(2rem, 4vw, 3rem);
             margin-bottom: 18px;
-            color: #9e405c;
+            color: #4b5db8;
         }
 
         .letter-text {
@@ -307,7 +427,7 @@
             flex-direction: column;
             justify-content: space-between;
             gap: 24px;
-            background: linear-gradient(180deg, rgba(255, 235, 240, 0.74), rgba(255, 247, 220, 0.74));
+            background: linear-gradient(180deg, rgba(232, 238, 255, 0.84), rgba(245, 248, 255, 0.78));
             border-left: 1px solid rgba(255, 255, 255, 0.5);
         }
 
@@ -321,7 +441,7 @@
         .wish-card h3 {
             font-size: 20px;
             margin-bottom: 10px;
-            color: #a34762;
+            color: #5569cd;
         }
 
         .wish-card p {
@@ -330,39 +450,171 @@
             color: var(--text-soft);
         }
 
+        .message-card {
+            padding: 22px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.74);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+        }
+
+        .message-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #5569cd;
+        }
+
+        .message-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text-soft);
+            margin-bottom: 14px;
+        }
+
+        .message-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message-input,
+        .message-textarea {
+            width: 100%;
+            border: 1px solid rgba(168, 184, 242, 0.58);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--text-main);
+            font: inherit;
+            padding: 12px 14px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .message-input:focus,
+        .message-textarea:focus {
+            border-color: rgba(79, 99, 203, 0.8);
+            box-shadow: 0 0 0 4px rgba(109, 131, 242, 0.12);
+        }
+
+        .message-textarea {
+            min-height: 118px;
+            resize: vertical;
+        }
+
+        .message-submit {
+            align-self: flex-start;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(79, 99, 203, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+
+        .message-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 24px rgba(79, 99, 203, 0.24);
+        }
+
+        .message-submit:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        .message-status {
+            min-height: 20px;
+            font-size: 13px;
+            color: var(--text-soft);
+        }
+
+        .message-status.is-success {
+            color: #477a5d;
+        }
+
+        .message-status.is-error {
+            color: #b14f6d;
+        }
+
         .essay-card {
             margin-top: 28px;
-            padding: 24px;
+            padding: 26px;
             border-radius: 28px;
-            background: rgba(255, 255, 255, 0.78);
-            box-shadow: 0 14px 28px rgba(160, 91, 113, 0.08);
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(246, 248, 255, 0.96)),
+                repeating-linear-gradient(
+                    180deg,
+                    transparent 0 29px,
+                    rgba(165, 184, 255, 0.24) 29px 30px
+                );
+            border: 1px solid rgba(202, 214, 255, 0.95);
+            box-shadow: 0 16px 34px rgba(79, 99, 203, 0.1);
+            position: relative;
+        }
+
+        .essay-card.is-typing::after {
+            content: "";
+            position: absolute;
+            right: 28px;
+            bottom: 34px;
+            width: 2px;
+            height: 24px;
+            background: rgba(79, 99, 203, 0.9);
+            border-radius: 999px;
+            animation: cursorBlink 0.8s step-end infinite;
+        }
+
+        .essay-card::before {
+            content: "";
+            position: absolute;
+            top: 22px;
+            bottom: 22px;
+            left: 24px;
+            width: 2px;
+            background: rgba(134, 157, 245, 0.42);
         }
 
         .essay-card h3 {
             font-size: 22px;
             margin-bottom: 14px;
-            color: #a34762;
+            color: #5569cd;
         }
 
         .essay-box {
             width: 100%;
-            min-height: 240px;
-            resize: vertical;
-            border: 1px solid rgba(255, 170, 190, 0.45);
-            border-radius: 20px;
-            padding: 18px 18px 20px;
-            background: rgba(255, 252, 253, 0.92);
+            height: 320px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            border-radius: 18px;
+            padding: 10px 14px 12px 28px;
+            background: transparent;
             color: var(--text-main);
             font: inherit;
             font-size: 16px;
-            line-height: 1.95;
-            outline: none;
-            box-shadow: inset 0 2px 10px rgba(255, 192, 203, 0.12);
+            line-height: 1.9;
+            white-space: pre-wrap;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(109, 131, 242, 0.45) rgba(255, 255, 255, 0.2);
         }
 
-        .essay-box:focus {
-            border-color: rgba(255, 111, 145, 0.7);
-            box-shadow: 0 0 0 4px rgba(255, 111, 145, 0.12);
+        .essay-box::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .essay-box::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.24);
+            border-radius: 999px;
+        }
+
+        .essay-box::-webkit-scrollbar-thumb {
+            background: rgba(109, 131, 242, 0.45);
+            border-radius: 999px;
+        }
+
+        .essay-box::-webkit-scrollbar-thumb:hover {
+            background: rgba(79, 99, 203, 0.6);
         }
 
         .tag-list {
@@ -376,8 +628,8 @@
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.78);
             font-size: 14px;
-            color: #9b5468;
-            box-shadow: 0 6px 12px rgba(160, 91, 113, 0.08);
+            color: #5f6fae;
+            box-shadow: 0 6px 12px rgba(79, 99, 203, 0.08);
         }
 
         .secondary-btn {
@@ -386,11 +638,11 @@
             border: none;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.95);
-            color: #a34762;
+            color: #5569cd;
             font-size: 15px;
             font-weight: 600;
             cursor: pointer;
-            box-shadow: 0 10px 22px rgba(160, 91, 113, 0.12);
+            box-shadow: 0 10px 22px rgba(79, 99, 203, 0.12);
             transition: transform 0.2s ease, background 0.2s ease;
         }
 
@@ -426,11 +678,29 @@
             background: linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
         }
 
-        .float-text {
-            font-size: 26px;
-            font-weight: 700;
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
-            white-space: nowrap;
+        .falling-moon {
+            position: absolute;
+            top: -40px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #ffe9a9, #ffc95e 72%, #ffb347 100%);
+            box-shadow: 0 0 16px rgba(255, 207, 112, 0.45);
+            opacity: 0.82;
+            animation-name: driftDown;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        .falling-moon::after {
+            content: "";
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            top: 2px;
+            left: 7px;
+            border-radius: 50%;
+            background: linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
         }
 
         @keyframes rise {
@@ -468,6 +738,49 @@
             }
         }
 
+        @keyframes driftDown {
+            0% {
+                transform: translate3d(0, -10vh, 0) rotate(0deg);
+            }
+            50% {
+                transform: translate3d(18px, 50vh, 0) rotate(140deg);
+            }
+            100% {
+                transform: translate3d(-12px, 110vh, 0) rotate(280deg);
+            }
+        }
+
+        @keyframes pageFadeOut {
+            from {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-8px) scale(0.985);
+            }
+        }
+
+        @keyframes pageFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.99);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes cursorBlink {
+            0%, 45% {
+                opacity: 1;
+            }
+            50%, 100% {
+                opacity: 0;
+            }
+        }
+
         @media (max-width: 720px) {
             .page {
                 min-height: auto;
@@ -488,8 +801,20 @@
                 border-top: 1px solid rgba(255, 255, 255, 0.5);
             }
 
-            .float-text {
-                font-size: 22px;
+            .essay-box {
+                height: 280px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
             }
         }
     </style>
@@ -497,6 +822,11 @@
 <body>
     <div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div>
     <div class="float-layer" id="floatLayer" aria-hidden="true"></div>
+    <div class="moonfall-layer" id="moonfallLayer" aria-hidden="true"></div>
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://cdn.sanity.io/files/zhgxj6ko/production/aa604d0f0c5338ab220db961128666bb7612d3fb.mp3" type="audio/mpeg">
+    </audio>
+    <button id="musicToggle" class="music-toggle" type="button">播放音乐</button>
 
     <main class="shell">
         <section class="panel">
@@ -506,16 +836,21 @@
                     <div class="flame"></div>
                     <div class="candle"></div>
                     <div class="icing"></div>
+                    <div class="mint left"></div>
+                    <div class="mint right"></div>
+                    <div class="blueberry" style="left: 34px; bottom: 96px;"></div>
+                    <div class="blueberry" style="left: 62px; bottom: 104px;"></div>
+                    <div class="blueberry" style="left: 88px; bottom: 96px;"></div>
                     <div class="cake-top"></div>
                     <div class="cake-base"></div>
                     <div class="plate"></div>
                 </div>
                 <h1>Happy Birthday</h1>
                 <p class="subtitle">
-                    点一下这张小小生日卡，让今天的温柔、好运和快乐一起掉进你怀里。
+                    点一下这张小小生日卡，好运和快乐一起掉进你怀里。
                 </p>
                 <button id="btn" class="cta">打开生日祝福</button>
-                <p class="hint">点击按钮会掉落一句随机祝福</p>
+                <p id="hintText" class="hint">点击按钮打开这张生日卡片</p>
             </div>
 
             <div id="page2">
@@ -527,16 +862,11 @@
                             愿你新的一岁，眼里一直有光，心里一直有爱。<br>
                             愿所有期待都能慢慢实现，所有努力都被温柔回应。<br>
                             愿你开心的时候尽情笑，疲惫的时候也总有人懂。<br>
-                            今天要被蛋糕、鲜花、祝福和偏爱包围。
+                            愿你在热爱的事情里闪闪发光，在平凡日子里也能收获很多温柔。
                         </p>
                         <div class="essay-card">
-                            <h3>写给你的小作文</h3>
-                            <textarea class="essay-box" placeholder="这里可以写更长一点的祝福，比如想说的话、回忆、愿望，或者一整段专属小作文。">遇见你是一件很幸运的事，所以生日这天，想把最真诚的祝福都留给你。
-
-愿你以后每一天都有小惊喜，也有被人认真放在心上的踏实感。
-愿你在热爱的事情里闪闪发光，在平凡日子里也能收获很多温柔。
-
-今天一定要快乐，而且要比昨天更快乐一点。</textarea>
+                            <h3>一些想说的话</h3>
+                            <div class="essay-box" aria-label="默认生日祝福"></div>
                         </div>
                     </div>
 
@@ -544,6 +874,18 @@
                         <div class="wish-card">
                             <h3>今日限定祝愿</h3>
                             <p>把平安、顺遂、闪闪发光和很多很多好心情，都打包送给你。</p>
+                        </div>
+
+                        <div class="message-card">
+                            <h3>想对我说的话</h3>
+                            <p>写下你想说的话，点发送后会投递到我的邮箱。</p>
+                            <form id="messageForm" class="message-form">
+                                <input class="message-input" type="text" name="name" placeholder="你的称呼" required>
+                                <textarea class="message-textarea" name="message" placeholder="想说的话写在这里..." required></textarea>
+                                <input type="text" name="_honey" style="display:none">
+                                <button id="messageSubmit" class="message-submit" type="submit">发送给我</button>
+                                <p id="messageStatus" class="message-status">发给我的每个字我都会认真看的哒  OVO</p>
+                            </form>
                         </div>
 
                         <div class="tag-list">
@@ -568,9 +910,73 @@
         const backBtn = document.getElementById("back");
         const floatLayer = document.getElementById("floatLayer");
         const sparkleLayer = document.getElementById("sparkleLayer");
+        const moonfallLayer = document.getElementById("moonfallLayer");
+        const essayBox = document.querySelector(".essay-box");
+        const essayCard = document.querySelector(".essay-card");
+        const bgMusic = document.getElementById("bgMusic");
+        const musicToggle = document.getElementById("musicToggle");
+        const hintText = document.getElementById("hintText");
+        const messageForm = document.getElementById("messageForm");
+        const messageSubmit = document.getElementById("messageSubmit");
+        const messageStatus = document.getElementById("messageStatus");
 
-        const words = ["生日快乐", "岁岁平安", "万事顺意", "天天开心", "暴富变美", "好运加倍"];
-        const colorList = ["#ff5c8a", "#ff7b9c", "#f46d75", "#ff9e6d", "#d85d91"];
+        const essayText = `To Moon:
+        首先祝你生日快乐啦，这是我知道你生日的第三个生日了，前两次似乎没有送出什么东西，那多半是因为之前的观念和现在有点不太一样，每当这种和以前的自己对比的时候才会发现自己变了。
+
+以前每到朋友生日的时候我都会有点焦虑，因为不知道送什么东西比较好，不知道送的东西对方会不会喜欢，很多时候想着想着要是没有合适的选择索性就不送了hhh，是不是比较奇怪的想法。我认为有这种想法的一部分原因就是我没那么擅长表达吧，我感觉我们家里的人都比较含蓄，过什么节日、生日之内的其实感觉和平常没有什么很大的区别，也没有什么送礼的习惯，这也就导致了我完全没有这方面的经验....
+
+记得你第一次生日的时候是在高二升高三的那个暑假，那个时候我记得关系有点尴尬，那个时候别说送东西了，说个生日祝福都是做了好久的思想斗争才去的hhh，现在想起来确实是有点好笑了。那天还写了一篇日记来感慨一下（插几句：你现在还有在写日记吗，我有挺久都没有写过了，写日记写的最频繁的时候就是高中的时候了，挺多事情都想记录一下，但是现在想写的事情就没多少了，再加上不是高中那种课桌和笔不离身的环境，有的时候突然想写点什么，但是那个时候没有写日记的环境，等过了那一段时间就没那么想写了），那篇日记的内容现在读起来有点羞耻加好笑了hhh
+
+第二次的时候是高中毕业的时候，第一次的时候还能说是关系的原因，第二次就是纯粹没那个勇气了。我也不知道你家大概地址在哪里，网上买东西寄快递估计就不太行了，所以要想送的话那也就只能线下送了，那个时候确实是没有那个勇气喊你出来玩，在一系列的思想斗争之后选择了放弃....
+
+但是现在的话，观念又有些不一样了，我现在觉得大部分人收到礼物都是会很开心的，不管是什么礼物（除非有人把期待拉的特别高），所以我也就想着要送点什么，什么都好，只要能表现自己的心意就行。本来我是想着给你点一个蓝莓小蛋糕的，但是为什么岳家桥一个蛋糕店都没有啊......最近的都有好几公里不能够配送过去，而我又在长沙也不能自己给你送过去，不知道你当天是什么行程，如果你会到万达这边来的话，正好又想要吃蛋糕的话记得和我说哦，我看好了一个。既然地址不知道，也不能线下送你，那就只能送线上的了（ps：以后记得告诉我收获地址哦，不然有的时候很不方便啦），线上的我也想了很多，直接发个小红包感觉你肯定不会收，单纯的写一个小作文就感觉差点意思。最终我就想到了这样的一个方式，最近也是学了一点网站的前端，具体逻辑是可以自己实现的，但是未免也太朴素太丑了一点，于是就交给ai美化了一下，折腾了好一会才觉得还可以，不知道你觉得怎么样呢
+
+我就不啰嗦啦，总之总之生日的话开心一点啦，你有什么想说的或者有什么想要的都可以和我说哦，在我能力范围之内的我还是会尽力满足你啦（ps:右边的那个留言栏不是摆设哦，是真的可以用的）
+
+今天一定要快乐，而且要比昨天更快乐一点。
+
+2026.07.27`;
+        let typingTimer = null;
+        let pageTransitionTimer = null;
+        let isOpening = false;
+
+        function updateMessageStatus(text, type = "") {
+            messageStatus.textContent = text;
+            messageStatus.classList.remove("is-success", "is-error");
+
+            if (type) {
+                messageStatus.classList.add(type);
+            }
+        }
+
+        function updateMusicButton() {
+            musicToggle.textContent = bgMusic.paused ? "播放音乐" : "暂停音乐";
+        }
+
+        function playMusic() {
+            const playPromise = bgMusic.play();
+
+            if (playPromise && typeof playPromise.then === "function") {
+                playPromise
+                    .then(updateMusicButton)
+                    .catch(() => {
+                        updateMusicButton();
+                        hintText.textContent = "浏览器拦住了自动播放，点右上角按钮也可以播放音乐";
+                        hintText.classList.add("is-muted");
+                    });
+            } else {
+                updateMusicButton();
+            }
+        }
+
+        function toggleMusic() {
+            if (bgMusic.paused) {
+                playMusic();
+            } else {
+                bgMusic.pause();
+                updateMusicButton();
+            }
+        }
 
         function createSparkles() {
             const sparkleCount = 14;
@@ -586,15 +992,60 @@
             }
         }
 
-        function createFloatText(x, y) {
-            const text = document.createElement("div");
-            text.className = "float-item float-text";
-            text.textContent = words[Math.floor(Math.random() * words.length)];
-            text.style.color = colorList[Math.floor(Math.random() * colorList.length)];
-            text.style.left = `${x}px`;
-            text.style.top = `${y}px`;
-            floatLayer.appendChild(text);
-            setTimeout(() => text.remove(), 1900);
+        function createMoonfall() {
+            const moonCount = 10;
+
+            for (let i = 0; i < moonCount; i += 1) {
+                const moon = document.createElement("span");
+                moon.className = "falling-moon";
+                moon.style.left = `${Math.random() * 100}%`;
+                moon.style.animationDuration = `${8 + Math.random() * 6}s`;
+                moon.style.animationDelay = `${Math.random() * 6}s`;
+                moon.style.transform = `scale(${0.7 + Math.random() * 0.8})`;
+                moonfallLayer.appendChild(moon);
+            }
+        }
+
+        function playTypewriter() {
+            if (!essayBox) {
+                return;
+            }
+
+            window.clearTimeout(typingTimer);
+            essayBox.textContent = "";
+            essayCard.classList.add("is-typing");
+
+            let index = 0;
+            const typeNext = () => {
+                essayBox.textContent += essayText.charAt(index);
+                index += 1;
+
+                if (index >= essayText.length) {
+                    window.clearTimeout(typingTimer);
+                    essayCard.classList.remove("is-typing");
+                    return;
+                }
+
+                const currentChar = essayText.charAt(index - 1);
+                let delay = 120;
+
+                if ("，、".includes(currentChar)) {
+                    delay = 220;
+                } else if ("。！？".includes(currentChar)) {
+                    delay = 360;
+                } else if (currentChar === "\n") {
+                    delay = 260;
+                }
+
+                typingTimer = window.setTimeout(typeNext, delay);
+            };
+
+            typingTimer = window.setTimeout(typeNext, 180);
+        }
+
+        function stopTypewriter() {
+            window.clearTimeout(typingTimer);
+            essayCard.classList.remove("is-typing");
         }
 
         function createMoon(x, y) {
@@ -603,22 +1054,111 @@
             moon.style.left = `${x + 36}px`;
             moon.style.top = `${y + 18}px`;
             floatLayer.appendChild(moon);
-            setTimeout(() => moon.remove(), 1900);
+            setTimeout(() => moon.remove(), 2200);
         }
 
-        jumpBtn.addEventListener("click", (event) => {
-            createFloatText(event.clientX, event.clientY);
+        function openBirthdayCard(event) {
+            if (isOpening) {
+                return;
+            }
+
+            isOpening = true;
+            jumpBtn.disabled = true;
+            jumpBtn.style.pointerEvents = "none";
+
             createMoon(event.clientX, event.clientY);
-            page1.style.display = "none";
-            page2.style.display = "block";
+            playMusic();
+            page1.classList.remove("is-fading-in");
+            page1.classList.add("is-fading-out");
+
+            window.clearTimeout(pageTransitionTimer);
+            pageTransitionTimer = window.setTimeout(() => {
+                page1.style.display = "none";
+                page1.classList.remove("is-fading-out");
+                page2.style.display = "block";
+                page2.classList.remove("is-fading-out");
+                page2.classList.add("is-fading-in");
+                playTypewriter();
+                isOpening = false;
+                jumpBtn.disabled = false;
+                jumpBtn.style.pointerEvents = "";
+            }, 420);
+        }
+
+        function closeBirthdayCard() {
+            window.clearTimeout(pageTransitionTimer);
+            page2.classList.remove("is-fading-in");
+            page2.classList.add("is-fading-out");
+            isOpening = false;
+            jumpBtn.disabled = false;
+            jumpBtn.style.pointerEvents = "";
+            stopTypewriter();
+            window.setTimeout(() => {
+                page2.style.display = "none";
+                page2.classList.remove("is-fading-out");
+                page1.style.display = "flex";
+                page1.classList.add("is-fading-in");
+            }, 280);
+        }
+
+        jumpBtn.addEventListener("click", openBirthdayCard);
+        backBtn.addEventListener("click", closeBirthdayCard);
+        bgMusic.addEventListener("error", () => {
+            musicToggle.textContent = "音乐不可用";
+            hintText.textContent = "当前音乐链接不可用，可以换成本地 mp3";
+            hintText.classList.add("is-muted");
+        });
+        messageForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            if (window.location.protocol === "file:") {
+                updateMessageStatus("当前是本地文件模式，FormSubmit 可能不会工作。请先用本地服务器打开页面再发送。", "is-error");
+                return;
+            }
+
+            const formData = new FormData(messageForm);
+            formData.append("_subject", "生日卡片新留言");
+            formData.append("_template", "table");
+
+            messageSubmit.disabled = true;
+            messageSubmit.textContent = "发送中...";
+            updateMessageStatus("正在发送，请稍等...");
+
+            try {
+                const response = await fetch("https://formsubmit.co/ajax/2733126782@qq.com", {
+                    method: "POST",
+                    body: formData,
+                    headers: {
+                        Accept: "application/json"
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error("request_failed");
+                }
+
+                updateMessageStatus("发送成功。如果这是第一次提交，请去 2733126782@qq.com 点击 FormSubmit 的激活邮件。", "is-success");
+                messageForm.reset();
+            } catch {
+                updateMessageStatus("发送失败了。你可以稍后再试，或者先确认网络与收件邮箱激活状态。", "is-error");
+            } finally {
+                messageSubmit.disabled = false;
+                messageSubmit.textContent = "发送给我";
+            }
+        });
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && page2.style.display === "block") {
+                closeBirthdayCard();
+            }
         });
 
-        backBtn.addEventListener("click", () => {
-            page2.style.display = "none";
-            page1.style.display = "flex";
-        });
+        musicToggle.addEventListener("click", toggleMusic);
+        bgMusic.addEventListener("pause", updateMusicButton);
+        bgMusic.addEventListener("play", updateMusicButton);
 
         createSparkles();
+        createMoonfall();
+        updateMusicButton();
     </script>
 </body>
 </html>
