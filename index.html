@@ -830,7 +830,8 @@
             }
 
             .letter {
-                grid-template-columns: 1fr;
+                display: flex;
+                flex-direction: column;
             }
 
             .letter-main,
@@ -839,6 +840,7 @@
             }
 
             .letter-side {
+                order: -1;
                 border-left: none;
                 border-top: 1px solid rgba(255, 255, 255, 0.5);
             }
@@ -864,6 +866,10 @@
             .message-card {
                 padding: 18px;
                 border-radius: 18px;
+            }
+
+            .message-card {
+                order: -1;
             }
 
             .essay-card {
@@ -952,10 +958,10 @@
                         <p class="badge">For You</p>
                         <h2 class="letter-title">生日快乐呀</h2>
                         <p class="letter-text">
-                            愿你新的一岁，眼里一直有光，心里一直有爱。<br>
+                            愿你新的一岁，眼里一直有光。<br>
                             愿所有期待都能慢慢实现，所有努力都被温柔回应。<br>
-                            愿你开心的时候尽情笑，疲惫的时候也总有人懂。<br>
-                            愿你在热爱的事情里闪闪发光，在平凡日子里也能收获很多温柔。
+                            愿你开心的时候尽情笑。<br>
+                            愿你在热爱的事情里闪闪发光。
                         </p>
                         <div class="essay-card">
                             <h3>一些想说的话</h3>
@@ -964,7 +970,7 @@
                     </div>
 
                     <aside class="letter-side">
-                        <div class="wish-card">
+                        <div class="wish-card" hidden>
                             <h3>今日限定祝愿</h3>
                             <p>把平安、顺遂、闪闪发光和很多很多好心情，都打包送给你。</p>
                         </div>
@@ -973,7 +979,7 @@
                             <h3>想对我说的话</h3>
                             <p>写下你想说的话，点发送后会投递到我的邮箱。</p>
                             <form id="messageForm" class="message-form">
-                                <input class="message-input" type="text" name="name" placeholder="你的称呼" required>
+                                <input type="hidden" name="name" value="moon">
                                 <textarea class="message-textarea" name="message" placeholder="想说的话写在这里..." required></textarea>
                                 <input type="text" name="_honey" style="display:none">
                                 <button id="messageSubmit" class="message-submit" type="submit">发送给我</button>
